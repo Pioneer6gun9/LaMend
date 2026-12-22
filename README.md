@@ -2,6 +2,8 @@
 
 **LaMend** addresses incomplete Multimodal Sentiment Analysis (MSA) under both random intra-modal missingness (`r = 0.0 .. 0.9`) and structured local outages (contiguous blocks, multi-fragment drops, and whole-modality dropout).
 
+[![LaMend pipeline showing how visual, audio, and language features are mended and fused for sentiment regression](assets/pipeline.png)](assets/pipeline.pdf)
+
 ## Directory Structure
 
 ```text
@@ -22,7 +24,6 @@ LaMend/
 PYTHONPATH=src python -m lamend.train --config configs/sims/f1.yaml --seed 1111
 PYTHONPATH=src python -m lamend.train --config configs/sims/main.yaml --seed 1111
 PYTHONPATH=src python -m lamend.train --config configs/mosi/main.yaml --seed 1111
-PYTHONPATH=src python -m lamend.train --config configs/mosi/acc7.yaml --seed 1111
 
 # 2. Evaluate best benchmark tables (r = 0.0 .. 0.9 + structured local missingness)
 bash scripts/evaluate.sh
