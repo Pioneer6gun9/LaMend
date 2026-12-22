@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lamend"
+version = "0.1.0"
+description = "LaMend: Missingness-Aware Latent Semantic Mending with Reliability Gating for Robust Multimodal Sentiment Analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.51",
+    "einops>=0.7",
+    "scikit-learn>=1.2",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

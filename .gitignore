@@ -1,0 +1,40 @@
+# Python and local settings
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+build/
+dist/
+.DS_Store
+*.pem
+*.key
+
+# Local datasets and model weights (including root symlinks)
+/data
+/pretrained
+checkpoints/
+weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.pkl
+*.npz
+*.npy
+
+# Generated outputs and process state
+logs/
+results/
+sockets/
+*.log
+*.pid
+*.exit
+*.status
+*.before
+
+# Keep all experiment code and runs local
+/experiments/

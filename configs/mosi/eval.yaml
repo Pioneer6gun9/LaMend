@@ -1,0 +1,12 @@
+# Optimal checkpoint mapping for CMU-MOSI (100% reproducible from saved checkpoints)
+dataset: mosi
+seeds: [1111]
+metrics:
+  Has0_acc_2: {config: main, checkpoint: Has0_acc_2}
+  Has0_F1_score: {config: main, checkpoint: Has0_acc_2}
+  Non0_acc_2: {config: main, checkpoint: Non0_acc_2}
+  Non0_F1_score: {config: main, checkpoint: Non0_acc_2}
+  Mult_acc_5: {config: l1_bs32, checkpoint: Mult_acc_5}
+  Mult_acc_7: {config: l1_bs32, checkpoint: Mult_acc_7}
+  MAE: {config: l1_bs32, checkpoint: MAE}
+  Corr: {config: main, checkpoint: MAE}

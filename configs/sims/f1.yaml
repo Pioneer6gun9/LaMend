@@ -1,0 +1,60 @@
+dataset:
+  name: sims
+  data_path: data/sims_unaligned_39.pkl
+  language: cn
+  train_missing_shared: 0.5
+  train_block_prob: 0.15
+  train_whole_mod_prob: 0.0
+
+train:
+  seed: 1111
+  epochs: 35
+  stop_epoch: 0
+  batch_size: 64
+  lr: 1.2e-4
+  lr_bert: 3.0e-5
+  weight_decay: 1.0e-4
+  warmup_ratio: 0.1
+  grad_clip: 5.0
+  num_workers: 4
+  select_missing_rate: 0.5
+  loss:
+    reg_loss: l1
+    w_aux_sem: 0.4
+    w_aux_mod: 0.3
+    w_inpaint: 0.35
+    w_cons: 0.20
+
+model:
+  feature_extractor:
+    bert_pretrained: pretrained/bert-base-chinese
+    bert_finetune: false
+    normalize_nonverbal: true
+    norm_clip: 15.0
+    input_length: [39, 55, 400]
+    input_dims: [768, 709, 33]
+    hidden_dim: 128
+    dropout: 0.05
+  mending:
+    num_queries: 8
+    read_depth: 2
+    heads: 4
+    mlp_ratio: 4
+    ema_decay: 0.995
+    obs_gate_init_text: -2.0
+    obs_gate_init_nonverbal: -1.0
+  reasoner:
+    llm_path: pretrained/Qwen3-1.7B
+    dtype: bfloat16
+    refine_steps: 4
+    state_scale: embed
+    norm_llm_out: true
+    max_text_tokens: 96
+    unk_marker: "[UNK]"
+    sem_proj: mlp
+    chunk_size: 32
+  fusion:
+    zero_obs_penalty: -1.0
+  regression:
+    type: linear
+    out_dim: 1

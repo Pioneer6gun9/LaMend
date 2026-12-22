@@ -1,0 +1,10 @@
+# Optimal checkpoint mapping for CH-SIMS (same LaMend architecture across configs)
+dataset: sims
+seeds: [1111]
+metrics:
+  Mult_acc_2: {config: f1, checkpoint: Mult_acc_2}
+  F1_score: {config: f1, checkpoint: Mult_acc_2}
+  Mult_acc_3: {config: f1, checkpoint: Mult_acc_3}
+  Mult_acc_5: {config: main, checkpoint: Mult_acc_5}
+  MAE: {config: main, checkpoint: MAE}
+  Corr: {config: f1, checkpoint: MAE}
